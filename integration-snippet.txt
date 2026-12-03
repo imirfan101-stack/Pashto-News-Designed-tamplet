@@ -1,0 +1,14 @@
+<!-- Add these lines inside the <head> section of your existing index.html -->
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#d90000">
+<link rel="apple-touch-icon" href="./icon-192.png">
+
+<!-- Add this script just before </body> in your existing index.html -->
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js")
+        .catch((error) => console.error("Service worker registration failed:", error));
+    });
+  }
+</script>
